@@ -568,7 +568,7 @@ class mqtt extends module
                     if ($rec['LOGGING']) {
                         DebMes("Setting property " . $rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'] . " to \"" . $value . "\"", 'mqtt_topic_' . $rec['ID']);
                     }
-                    setGlobal($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'], $value, array('mqtt' => '0'));
+                    setGlobal($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'], $value, array('mqtt' => '0'), 'mqtt ' . $path);
                 }
 
                 if ($rec['LINKED_OBJECT'] && $rec['LINKED_METHOD'] &&
