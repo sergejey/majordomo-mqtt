@@ -15,6 +15,23 @@ $dictionary=array(
 'MQTT_RETAIN' => 'Retain:',
 'MQTT_REPLACE_LIST' => 'Replace list:',
 'MQTT_PAGES' => 'Pages:',
+'MQTT_PATH_WRITE' => 'Path (write):',
+'MQTT_ONLY_NEW_VALUE' => 'Update value only if changed',
+'MQTT_LOGGING' => 'Turn on detailed logging for the topic',
+'MQTT_DISP_FLAG' => 'Hide write path in list',
+'MQTT_TLS_ENABLE' => 'TLS/SSL Enable:',
+'MQTT_CERT_PATH' => 'Certificate File Path:',
+'MQTT_CERT_PLACEHOLDER' => 'e.g., /etc/mqtt/ca.crt',
+'MQTT_CERT_HINT' => 'Path to CA certificate file for TLS verification',
+'MQTT_IGNORE_CERT' => 'Ignore Certificate Validation:',
+'MQTT_IGNORE_CERT_HINT' => 'Use with caution - allows self-signed certificates (security risk)',
+'MQTT_DEBUG_MODE' => 'Debug mode (extra logging):',
+'MQTT_WRITE_METHOD_DEFAULT' => 'Write method (Default):',
+'MQTT_NEW_CONNECTION' => 'New connection',
+'MQTT_KNOWN_TOPICS' => 'Process only known topics:',
+'MQTT_REPEAT_DELAY' => 'Repeating values processing delay, seconds:',
+'MQTT_DELETE_UNLINKED' => 'Delete not linked topics.',
+'MQTT_NO_RECORDS' => 'No records found.',
 );
 
 foreach ($dictionary as $k=>$v) { if (!defined("LANG_".$k)) { define("LANG_".$k, $v); } }

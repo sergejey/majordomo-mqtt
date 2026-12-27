@@ -25,7 +25,7 @@
 				</div>
 			</div>
 			<div class="form-group ">
-				<label class="col-lg-2 col-md-4"><#LANG_PATH#> (write): </label>
+				<label class="col-lg-2 col-md-4"><#LANG_MQTT_PATH_WRITE#> </label>
 				<div class="col-lg-10 col-md-8">
 					<input type="text" name="path_write" value="[#PATH_WRITE#]" class="input form-control">
 				</div>
@@ -131,17 +131,17 @@
 			</div>
 			<div class="form-group ">
 					<input type="checkbox" name="only_new_value" value="1" [#if ONLY_NEW_VALUE="1" #]checked[#endif#]>
-					Update value only if changed
+					<#LANG_MQTT_ONLY_NEW_VALUE#>
 			</div>
     		<div class="form-group ">
 					<input type="checkbox" name="logging" value="1" [#if LOGGING="1" #]checked[#endif#]>
-					Turn on detailed logging for the topic
+					<#LANG_MQTT_LOGGING#>
 			</div>
 
 			<!--#
 			<div class="form-group ">
 				<input type="checkbox" name="disp_flag" value="1" [#if DISP_FLAG="1" #]checked[#endif#]>
-				Hide write path in list
+				<#LANG_MQTT_DISP_FLAG#>
 			</div>
 			#-->
 
@@ -164,7 +164,7 @@
 					</a>
 
 					[#if ID!=""#]
-					<a href="?view_mode=delete_mqtt&id=[#ID#]" onClick="return confirm('<#ARE_YOU_SURE#>')" class="btn btn-danger" title="<#LANG_DELETE#>">
+					<a href="?view_mode=delete_mqtt&id=[#ID#]" onClick="return confirm('<#LANG_ARE_YOU_SURE#>')" class="btn btn-danger" title="<#LANG_DELETE#>">
 						<i class="glyphicon glyphicon-remove"></i>
 						<#LANG_DELETE#>
 					</a>

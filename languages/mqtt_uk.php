@@ -15,6 +15,23 @@ $dictionary=array(
 'MQTT_RETAIN' => 'Retain:',
 'MQTT_REPLACE_LIST' => 'Замінити список:',
 'MQTT_PAGES' => 'Сторінки:',
+'MQTT_PATH_WRITE' => 'Шлях (запис):',
+'MQTT_ONLY_NEW_VALUE' => 'Оновлювати значення лише за зміни',
+'MQTT_LOGGING' => 'Увімкнути докладний журнал для топіка',
+'MQTT_DISP_FLAG' => 'Приховати шлях запису у списку',
+'MQTT_TLS_ENABLE' => 'Увімкнути TLS/SSL:',
+'MQTT_CERT_PATH' => 'Шлях до файлу сертифіката:',
+'MQTT_CERT_PLACEHOLDER' => 'наприклад, /etc/mqtt/ca.crt',
+'MQTT_CERT_HINT' => 'Шлях до файлу CA-сертифіката для перевірки TLS',
+'MQTT_IGNORE_CERT' => 'Не перевіряти сертифікат:',
+'MQTT_IGNORE_CERT_HINT' => 'Обережно: дозволяє самопідписані сертифікати (ризик безпеки)',
+'MQTT_DEBUG_MODE' => 'Режим налагодження (докладний журнал):',
+'MQTT_WRITE_METHOD_DEFAULT' => 'Спосіб запису (типово):',
+'MQTT_NEW_CONNECTION' => 'Нове з\'єднання',
+'MQTT_KNOWN_TOPICS' => 'Обробляти лише відомі топіки:',
+'MQTT_REPEAT_DELAY' => 'Затримка обробки повторюваних значень, секунди:',
+'MQTT_DELETE_UNLINKED' => 'Видалити топіки без прив\'язки.',
+'MQTT_NO_RECORDS' => 'Записів не знайдено.',
 );
 
 foreach ($dictionary as $k=>$v) { if (!defined("LANG_".$k)) { define("LANG_".$k, $v); } }
