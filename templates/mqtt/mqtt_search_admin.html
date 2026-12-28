@@ -1,7 +1,7 @@
 <div class="row" style="margin-right: -15px;margin-left: -15px;">
         <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12" style="margin-bottom: 15px;">
                 <a href="?view_mode=edit_mqtt" class="btn btn-default btn-success"><i class="glyphicon glyphicon-plus"></i></a>
-                <a href="?view_mode=clear_trash" class="btn btn-danger" title="Delete not linked topics." onclick="return confirm('<#LANG_ARE_YOU_SURE#>');"><i class="glyphicon glyphicon-floppy-remove"></i></a>
+                <a href="?view_mode=clear_trash" class="btn btn-danger" title="<#LANG_MQTT_DELETE_UNLINKED#>" onclick="return confirm('<#LANG_ARE_YOU_SURE#>');"><i class="glyphicon glyphicon-floppy-remove"></i></a>
                 [#if TREE="1"#]
                 <a href="?tree=0" class="btn btn-default">
                         <#LANG_LIST_VIEW#>
@@ -90,7 +90,7 @@
 
                         <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                 <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                        TLS/SSL Enable:
+                                        <#LANG_MQTT_TLS_ENABLE#>
                                 </label>
                                 <div class="col-lg-10 col-md-8">
                                         <input type="checkbox" style="height: 20px;width: 20px;" onchange="$('#mqtt_tls_options').toggle('slow');" name="mqtt_tls_enable" value="1" [#if MQTT_TLS_ENABLE="1" #] checked[#endif#]>
@@ -100,27 +100,27 @@
                         <div id="mqtt_tls_options" style="[#if MQTT_TLS_ENABLE="1"#]display:block;[#else#]display:none;[#endif#]">
                                 <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                         <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                                Certificate File Path:
+                                                <#LANG_MQTT_CERT_PATH#>
                                         </label>
                                         <div class="col-lg-10 col-md-8">
-                                                <input type="text" name="mqtt_tls_certpath" value="<#MQTT_TLS_CERTPATH#>" class="form-control" placeholder="e.g., /etc/mqtt/ca.crt">
-                                                <small style="color: gray;">Path to CA certificate file for TLS verification</small>
+                                                <input type="text" name="mqtt_tls_certpath" value="<#MQTT_TLS_CERTPATH#>" class="form-control" placeholder="<#LANG_MQTT_CERT_PLACEHOLDER#>">
+                                                <small style="color: gray;"><#LANG_MQTT_CERT_HINT#></small>
                                         </div>
                                 </div>
                                 <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                         <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                                Ignore Certificate Validation:
+                                                <#LANG_MQTT_IGNORE_CERT#>
                                         </label>
                                         <div class="col-lg-10 col-md-8">
                                                 <input type="checkbox" style="height: 20px;width: 20px;" name="mqtt_tls_ignore_cert" value="1" [#if MQTT_TLS_IGNORE_CERT="1" #] checked[#endif#]>
-                                                <small style="color: #d9534f;">Use with caution - allows self-signed certificates (security risk)</small>
+                                                <small style="color: #d9534f;"><#LANG_MQTT_IGNORE_CERT_HINT#></small>
                                         </div>
                                 </div>
                         </div>
 
                         <div class="form-group">
                                 <label class="control-label">
-                                        Debug mode (extra logging):
+                                        <#LANG_MQTT_DEBUG_MODE#>
                                 </label>
                                 <input type="radio" name="debug_mode" value="1"[#if DEBUG_MODE="1"#] checked[#endif#]> <#LANG_YES#>
                                 <input type="radio" name="debug_mode" value="0"[#if DEBUG_MODE!="1"#] checked[#endif#]> <#LANG_NO#>
@@ -128,16 +128,16 @@
 
                         <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                 <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                        Write method (<#LANG_DEFAULT#>): <span style="color:red">*</span>
+                                        <#LANG_MQTT_WRITE_METHOD_DEFAULT#> <span style="color:red">*</span>
                                 </label>
                                 <div class="col-lg-10 col-md-8">
-                                        <input type="radio" name="mqtt_write_method" value="0"[#if MQTT_WRITE_METHOD="0" || MQTT_WRITE_METHOD=""#] checked[#endif#]> New connection
+                                        <input type="radio" name="mqtt_write_method" value="0"[#if MQTT_WRITE_METHOD="0" || MQTT_WRITE_METHOD=""#] checked[#endif#]> <#LANG_MQTT_NEW_CONNECTION#>
                                         <input type="radio" name="mqtt_write_method" value="2"[#if MQTT_WRITE_METHOD="2"#] checked[#endif#]> <#LANG_MQTT_QUEUE#>
                                 </div>
                         </div>
                         <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                 <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                        Process only known topics:
+                                        <#LANG_MQTT_KNOWN_TOPICS#>
                                 </label>
                                 <div class="col-lg-10 col-md-8">
                     <input type="checkbox" style="height: 20px;width: 20px;" name="mqtt_stripmode" value="1" [#if MQTT_STRIPMODE="1" #] checked[#endif#]>
@@ -146,7 +146,7 @@
 
                         <div class="form-group " style="margin-right: 0px;margin-left: 0px;">
                                 <label class="col-lg-2 col-md-4" style="max-width: 240px;float: left;padding: 5px 10px 0px 0px;text-align: right;">
-                                        Repeating values processing delay, seconds:
+                                        <#LANG_MQTT_REPEAT_DELAY#>
                                 </label>
                                 <div class="col-lg-10 col-md-8">
                                         <input type="text" name="mqtt_delay" value="<#MQTT_DELAY#>" placeholder="5" class="form-control">

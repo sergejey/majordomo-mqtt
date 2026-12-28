@@ -24,15 +24,15 @@
 <thead>
 <tr>
  <th>
- <a href="?sortby_mqtt=TITLE&save_qry=1">TITLE</a><nobr>
+ <a href="?sortby_mqtt=TITLE&save_qry=1"><#LANG_TITLE#></a><nobr>
  [#if SORTBY="TITLE"#](+)[#endif#]
  [#if SORTBY="TITLE DESC"#](-)[#endif#]</nobr>
  </th>
  <th>
- UPDATED
+ <#LANG_UPDATED#>
  </th>
  <th>
- VALUE
+ <#LANG_VALUE#>
  </th>
 <td>&nbsp;</td>
 </tr>
@@ -90,7 +90,7 @@
 <!-- / paging -->
 [#else RESULT#]
 <p>
-<font color="red">No records found.</font>
+<font color="red"><#LANG_MQTT_NO_RECORDS#></font>
 </p>
 [#endif RESULT#]
 <!-- / results -->

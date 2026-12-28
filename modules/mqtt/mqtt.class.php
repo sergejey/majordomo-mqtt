@@ -29,6 +29,48 @@ class mqtt extends module
     }
 
     /**
+     * Load the module dictionary on demand for API/cron contexts.
+     *
+     * @access private
+     */
+    private function loadLanguage()
+    {
+        static $loaded = false;
+        if ($loaded) {
+            return;
+        }
+        $loaded = true;
+        if (!defined('ROOT')) {
+            return;
+        }
+        $lang = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : '';
+        if ($lang === 'ua') {
+            $lang = 'uk';
+        }
+        $prefix = ROOT . 'languages/' . $this->name . '_';
+        if ($lang !== '' && file_exists($prefix . $lang . '.php')) {
+            include_once($prefix . $lang . '.php');
+        }
+        if (file_exists($prefix . 'default.php')) {
+            include_once($prefix . 'default.php');
+        }
+    }
+
+    /**
+     * Localized module text with English fallback.
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $this->loadLanguage();
+        $name = 'LANG_' . $key;
+        $text = defined($name) ? constant($name) : $default;
+
+        return $text;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -320,7 +362,7 @@ class mqtt extends module
         }
 
         if (!$mqtt_client->connect(true, NULL, $username, $password)) {
-            DebMes("Error connecting with '$value' to $topic", 'mqtt_error');
+            DebMes(sprintf($this->t('MQTT_LOG_ERROR_CONNECT', "Error connecting with '%s' to %s"), $value, $topic), 'mqtt_error');
             endMeasure('mqttPublish');
             return 0;
         }
@@ -329,7 +371,7 @@ class mqtt extends module
         $mqtt_client->close();
         endMeasure('mqttPublish');
         if (!$result) {
-            DebMes("Error writing '$value' to $topic", 'mqtt_error');
+            DebMes(sprintf($this->t('MQTT_LOG_ERROR_WRITE', "Error writing '%s' to %s"), $value, $topic), 'mqtt_error');
             return 0;
         }
 
@@ -361,7 +403,7 @@ class mqtt extends module
                 list($new, $old) = explode('=', $pair);
                 if ($value == $old) {
                     if ($rec['LOGGING']) {
-                        DebMes("Replacing \"$value\" to \"$new\"", 'mqtt_topic_' . $rec['ID']);
+                        DebMes(sprintf($this->t('MQTT_LOG_REPLACING_TO', 'Replacing "%s" to "%s"'), $value, $new), 'mqtt_topic_' . $rec['ID']);
                     }
                     $value = $new;
                     break;
@@ -376,7 +418,7 @@ class mqtt extends module
 
         if ($rec['ONLY_NEW_VALUE'] && $rec['VALUE'] == $value) {
             if ($rec['LOGGING']) {
-                DebMes("Ignoring \"$value\" = \"" . $rec['VALUE'] . "\"", 'mqtt_topic_' . $rec['ID']);
+                DebMes(sprintf($this->t('MQTT_LOG_IGNORING_VALUE', 'Ignoring "%s" = "%s"'), $value, $rec['VALUE']), 'mqtt_topic_' . $rec['ID']);
             }
             if ($rec['LOGGING'] || (isset($this->config['DEBUG_MODE']) && $this->config['DEBUG_MODE'])) {
                 $hist = array();
@@ -398,18 +440,18 @@ class mqtt extends module
                 $url = $rec['PATH_WRITE'];
                 $url = str_replace('%VALUE%', $value, $url);
                 if ($rec['LOGGING']) {
-                    DebMes("Publishing \"$value\" to url $url", 'mqtt_topic_' . $rec['ID']);
+                    DebMes(sprintf($this->t('MQTT_LOG_PUBLISHING_URL', 'Publishing "%s" to url %s'), $value, $url), 'mqtt_topic_' . $rec['ID']);
                 }
                 getURL($url, 0);
             } else {
                 if ($rec['LOGGING']) {
-                    DebMes("Publishing \"$value\" to write-path " . $rec['PATH_WRITE'], 'mqtt_topic_' . $rec['ID']);
+                    DebMes(sprintf($this->t('MQTT_LOG_PUBLISHING_WRITE_PATH', 'Publishing "%s" to write-path %s'), $value, $rec['PATH_WRITE']), 'mqtt_topic_' . $rec['ID']);
                 }
                 $this->mqttPublish($rec['PATH_WRITE'], $value, (int)$rec['QOS'], (int)$rec['RETAIN'], (int)$rec['WRITE_TYPE']);
             }
         } else {
             if ($rec['LOGGING']) {
-                DebMes("Publishing \"$value\" to " . $rec['PATH'], 'mqtt_topic_' . $rec['ID']);
+                DebMes(sprintf($this->t('MQTT_LOG_PUBLISHING', 'Publishing "%s" to %s'), $value, $rec['PATH']), 'mqtt_topic_' . $rec['ID']);
             }
             $this->mqttPublish($rec['PATH'], $value, (int)$rec['QOS'], (int)$rec['RETAIN'], (int)$rec['WRITE_TYPE']);
         }
@@ -423,7 +465,7 @@ class mqtt extends module
             $currentValue = getGlobal($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY']);
             if ($currentValue != $value) {
                 if ($rec['LOGGING']) {
-                    DebMes("Setting " . $rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'] . " to \"$original_value\"", 'mqtt_topic_' . $rec['ID']);
+                    DebMes(sprintf($this->t('MQTT_LOG_SETTING_TO', 'Setting %s.%s to "%s"'), $rec['LINKED_OBJECT'], $rec['LINKED_PROPERTY'], $original_value), 'mqtt_topic_' . $rec['ID']);
                 }
                 setGlobal($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'], $original_value, array($this->name => '0'));
             }
@@ -517,7 +559,7 @@ class mqtt extends module
         } else {
 
             if ($rec['LOGGING']) {
-                DebMes("Received \"$value\" from " . $path, 'mqtt_topic_' . $rec['ID']);
+                DebMes(sprintf($this->t('MQTT_LOG_RECEIVED', 'Received "%s" from %s'), $value, $path), 'mqtt_topic_' . $rec['ID']);
             }
 
             if (!$rec['ONLY_NEW_VALUE'] || ($value <> $old_value)) {
@@ -537,7 +579,7 @@ class mqtt extends module
                         list($new, $old) = explode('=', $pair);
                         if ($value == $new) {
                             if ($rec['LOGGING']) {
-                                DebMes("Replacing \"$value\" with \"$old\"", 'mqtt_topic_' . $rec['ID']);
+                                DebMes(sprintf($this->t('MQTT_LOG_REPLACING_WITH', 'Replacing "%s" with "%s"'), $value, $old), 'mqtt_topic_' . $rec['ID']);
                             }
                             $value = $old;
                             break;
@@ -566,7 +608,7 @@ class mqtt extends module
                 /* Update property in linked object if it exist */
                 if ($rec['LINKED_OBJECT'] && $rec['LINKED_PROPERTY']) {
                     if ($rec['LOGGING']) {
-                        DebMes("Setting property " . $rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'] . " to \"" . $value . "\"", 'mqtt_topic_' . $rec['ID']);
+                        DebMes(sprintf($this->t('MQTT_LOG_SETTING_PROPERTY', 'Setting property %s.%s to "%s"'), $rec['LINKED_OBJECT'], $rec['LINKED_PROPERTY'], $value), 'mqtt_topic_' . $rec['ID']);
                     }
                     setGlobal($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_PROPERTY'], $value, array('mqtt' => '0'));
                 }
@@ -574,14 +616,14 @@ class mqtt extends module
                 if ($rec['LINKED_OBJECT'] && $rec['LINKED_METHOD'] &&
                     !(strtolower($rec['LINKED_PROPERTY']) == 'status' && strtolower($rec['LINKED_METHOD']) == 'switch')) {
                     if ($rec['LOGGING']) {
-                        DebMes("Calling method " . $rec['LINKED_OBJECT'] . '.' . $rec['LINKED_METHOD'], 'mqtt_topic_' . $rec['ID']);
+                        DebMes(sprintf($this->t('MQTT_LOG_CALLING_METHOD', 'Calling method %s.%s'), $rec['LINKED_OBJECT'], $rec['LINKED_METHOD']), 'mqtt_topic_' . $rec['ID']);
                     }
                     callMethod($rec['LINKED_OBJECT'] . '.' . $rec['LINKED_METHOD'], array('VALUE' => $rec['VALUE'], 'NEW_VALUE' => $rec['VALUE'], 'OLD_VALUE' => $old_value, 'SOURCE' => $path));
                 }
 
             } else {
                 if ($rec['LOGGING']) {
-                    DebMes("Ignoring \"$value\" (already existing)", 'mqtt_topic_' . $rec['ID']);
+                    DebMes(sprintf($this->t('MQTT_LOG_IGNORING_EXISTING', 'Ignoring "%s" (already existing)'), $value), 'mqtt_topic_' . $rec['ID']);
                 }
                 if ($rec['LOGGING'] || (isset($this->config['DEBUG_MODE']) && $this->config['DEBUG_MODE'])) {
                     $hist = array();
@@ -915,7 +957,7 @@ class mqtt extends module
         if ($total) {
             for ($i = 0; $i < $total; $i++) {
                 if ($mqtt_properties[$i]['LOGGING']) {
-                    DebMes("Linked property (" . $object . "." . $property . ") updated to \"" . $value . '"', 'mqtt_topic_' . $mqtt_properties[$i]['ID']);
+                    DebMes(sprintf($this->t('MQTT_LOG_LINKED_UPDATED', 'Linked property (%s.%s) updated to "%s"'), $object, $property, $value), 'mqtt_topic_' . $mqtt_properties[$i]['ID']);
                 }
                 $this->setProperty($mqtt_properties[$i]['ID'], $value);
             }

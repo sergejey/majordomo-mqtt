@@ -81,14 +81,14 @@ if ($mqtt->config['MQTT_AUTH']) {
 
 $query_list = explode(',', $query);
 $total = count($query_list);
-echo date('H:i:s') . " Topics to watch: $query (Total: $total)\n";
+echo date('H:i:s') . ' ' . sprintf($mqtt->t('MQTT_LOG_TOPICS_TO_WATCH', 'Topics to watch: %s (Total: %s)'), $query, $total) . "\n";
 for ($i = 0; $i < $total; $i++) {
     $path = trim($query_list[$i]);
-    echo date('H:i:s') . " Path: $path\n";
+    echo date('H:i:s') . ' ' . sprintf($mqtt->t('MQTT_LOG_PATH', 'Path: %s'), $path) . "\n";
     $topics[$path] = array("qos" => 0, "function" => "procmsg");
 }
 foreach ($topics as $k => $v) {
-    echo date('H:i:s') . " Subscribing to: $k  \n";
+    echo date('H:i:s') . ' ' . sprintf($mqtt->t('MQTT_LOG_SUBSCRIBING', 'Subscribing to: %s'), $k) . "  \n";
     $rec = array($k => $v);
     $mqtt_client->subscribe($rec, 0);
 }
@@ -117,10 +117,10 @@ while ($mqtt_client->proc()) {
                 $retain = $data_value['r'];
             }
             if ($topic != '') {
-                echo "Publishing to $topic : $value\n";
+                echo sprintf($mqtt->t('MQTT_LOG_PUBLISHING_TO', 'Publishing to %s : %s'), $topic, $value) . "\n";
                 $result = $mqtt_client->publish($topic, $value, $qos, $retain);
                 if (!is_null($result) && !$result) {
-                    DebMes("Error writing from queue '$value' to $topic", 'mqtt_error');
+                    DebMes(sprintf($mqtt->t('MQTT_LOG_QUEUE_ERROR', "Error writing from queue '%s' to %s"), $value, $topic), 'mqtt_error');
                 }
             }
         }
@@ -166,12 +166,12 @@ function procmsg($topic, $msg)
     if ($stripmode) {
         $rec = SQLSelectOne("SELECT ID FROM `mqtt` where `PATH` like '$topic%' and LINKED_OBJECT>''");
         if (empty($rec['ID'])) {
-            echo date("Y-m-d H:i:s") . " Ignore received from {$topic} : $msg\n";
+            echo date("Y-m-d H:i:s") . ' ' . sprintf($mqtt->t('MQTT_LOG_IGNORE_RECEIVED', 'Ignore received from %s : %s'), $topic, $msg) . "\n";
             return false;
         }
     }
 
-    echo date("Y-m-d H:i:s") . " Received from {$topic} : $msg\n";
+    echo date("Y-m-d H:i:s") . ' ' . sprintf($mqtt->t('MQTT_LOG_RECEIVED_CONSOLE', 'Received from %s : %s'), $topic, $msg) . "\n";
 
     if ($mqtt_delay > 0) {
         $mqtt_repeating_cache[$topic] = array('msg' => $msg, 'received' => time());
